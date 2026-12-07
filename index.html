@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Kaal-Chakra | AI Heritage &amp; Cultural Time-Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="royal-backdrop" aria-hidden="true"></div>
+
+  <!-- Banner shown ONLY if app.js fails to load -->
+  <div id="jsMissingBanner" class="js-error-banner" hidden>
+    ⚠️ <strong>app.js</strong> load nahi hui! Kripya check karein ki <code>index.html</code>, <code>style.css</code> aur <code>app.js</code> ek hi folder mein hain aur file ka naam <code>app.js.txt</code> nahi hai.
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="24" cy="24" r="14" stroke="url(#goldGrad)" stroke-width="1.6"/>
+            <path d="M24 4 L27 21 L44 24 L27 27 L24 44 L21 27 L4 24 L21 21 Z" fill="url(#goldGrad)" opacity="0.9"/>
+            <circle cx="24" cy="24" r="3.5" fill="#0c0916"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#ffd97d"/>
+                <stop offset="100%" stop-color="#c8962e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Bharat Kaal-Chakra</span>
+          <span class="brand-sub" data-i18n="brandSub">AI Heritage Time-Machine</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#explorer" class="nav-link active" data-i18n="navExplorer">Heritage Explorer</a>
+        <a href="#timeline" class="nav-link" data-i18n="navTimeline">Time-Machine</a>
+        <a href="#planner" class="nav-link" data-i18n="navPlanner">Trip Planner</a>
+        <a href="#itihas-mitra" class="nav-link" data-i18n="navMitra">AI Itihas Mitra</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-box">
+          <label for="languageSelect" class="sr-only">Select Language</label>
+          <select id="languageSelect" class="lang-select" title="Choose Indian Language">
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <button type="button" id="apiModalBtn" class="api-btn">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText" data-i18n="liveSetup">Live Search Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-mandala" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">5,000+ Years • 23 Indian Languages • Live Web Grounding</span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">Explore India's Living Heritage Through Time &amp; AI</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Discover real-time monument timings, ASI ticket prices, interactive civilization timelines from Indus Valley to Modern India, smart trip budgets, and mysteries answered by AI Itihas Mitra.
+        </p>
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-gold" data-i18n="ctaExplore">Launch Heritage Explorer</a>
+          <a href="#timeline" class="btn btn-outline" data-i18n="ctaTimeline">Enter Time-Machine</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>42+</strong>
+            <span data-i18n="statUnesco">UNESCO Heritage Sites</span>
+          </div>
+          <div class="stat-card">
+            <strong>23</strong>
+            <span data-i18n="statLangs">Indian Languages + EN</span>
+          </div>
+          <div class="stat-card">
+            <strong>8 Eras</strong>
+            <span data-i18n="statTimeline">Interactive Time-Machine</span>
+          </div>
+          <div class="stat-card">
+            <strong>Live AI</strong>
+            <span data-i18n="statSearch">Google &amp; Wiki Grounded</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Live Heritage Explorer -->
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tagExplorer">Module 01 • Live Search Grounding</span>
+          <h2 class="section-title" data-i18n="explorerTitle">Live Heritage Explorer</h2>
+          <p class="section-subtitle" data-i18n="explorerSub">
+            Search any Indian state or monument to get history, today's opening hours, official ticket rates, ASI updates, and verified tourism links.
+          </p>
+        </div>
+
+        <div class="royal-panel search-panel">
+          <form id="heritageSearchForm" class="search-form">
+            <input
+              type="text"
+              id="heritageSearchInput"
+              class="royal-input search-input"
+              placeholder="Search monument or state (e.g., Taj Mahal, Hampi, Konark, Rajasthan)..."
+              data-i18n-placeholder="searchPlaceholder"
+              required
+            />
+            <button type="submit" id="heritageSearchBtn" class="btn btn-gold" data-i18n="searchBtn">
+              Explore Now
+            </button>
+          </form>
+
+          <div class="quick-chips" id="quickHeritageChips"></div>
+
+          <div class="source-status-bar">
+            <span id="explorerStatusBadge" class="info-badge">Ready • Live Wikipedia + ASI Archive</span>
+          </div>
+        </div>
+
+        <div id="explorerResult" class="explorer-result"></div>
+
+        <div class="sub-heading-row">
+          <h3 class="sub-heading" data-i18n="flipTitle">Architectural Secrets (Hover or Tap Cards to Flip)</h3>
+        </div>
+        <div id="flipCardsRow" class="flip-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive History Timeline -->
+    <section id="timeline" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tagTimeline">Module 02 • Offline Time-Machine</span>
+          <h2 class="section-title" data-i18n="timelineTitle">Interactive History Time-Machine</h2>
+          <p class="section-subtitle" data-i18n="timelineSub">
+            Slide across 5,000+ years from the Indus Valley Civilization to Modern India to explore art, architecture, and turning points.
+          </p>
+        </div>
+
+        <div class="royal-panel timeline-controls-panel">
+          <div class="timeline-slider-wrap">
+            <div class="timeline-slider-header">
+              <span class="era-indicator" id="sliderEraLabel">3300 BCE – 1300 BCE</span>
+              <div class="era-nav-btns">
+                <button type="button" id="prevEraBtn" class="btn-icon" aria-label="Previous Era">&#8592;</button>
+                <button type="button" id="nextEraBtn" class="btn-icon" aria-label="Next Era">&#8594;</button>
+              </div>
+            </div>
+            <input type="range" id="timelineSlider" class="royal-slider" min="0" max="7" value="0" aria-label="History Timeline Slider" />
+          </div>
+
+          <div class="timeline-tabs" id="timelineTabs" role="tablist"></div>
+        </div>
+
+        <div id="timelineStage" class="timeline-stage"></div>
+      </div>
+    </section>
+
+    <!-- 3. Smart Trip Budget & Route Planner -->
+    <section id="planner" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tagPlanner">Module 03 • Smart Offline Calculator</span>
+          <h2 class="section-title" data-i18n="plannerTitle">Smart Trip Budget &amp; Route Planner</h2>
+          <p class="section-subtitle" data-i18n="plannerSub">
+            Choose your starting city, heritage destination, days, and comfort tier to calculate exact travel estimates and smart routes instantly.
+          </p>
+        </div>
+
+        <div class="planner-grid">
+          <form id="plannerForm" class="royal-panel planner-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="originCity" data-i18n="lblOrigin">Origin City</label>
+                <select id="originCity" class="royal-input"></select>
+              </div>
+              <div class="form-group">
+                <label for="destSite" data-i18n="lblDest">Heritage Destination</label>
+                <select id="destSite" class="royal-input"></select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="tripDistance" data-i18n="lblDist">Distance (km)</label>
+                <input type="number" id="tripDistance" class="royal-input" min="10" max="4000" value="230" />
+              </div>
+              <div class="form-group">
+                <label for="tripDays" data-i18n="lblDays">Days</label>
+                <input type="number" id="tripDays" class="royal-input" min="1" max="30" value="3" />
+              </div>
+              <div class="form-group">
+                <label for="tripTravelers" data-i18n="lblTravelers">Travelers</label>
+                <input type="number" id="tripTravelers" class="royal-input" min="1" max="20" value="2" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="transportMode" data-i18n="lblTransport">Transport Mode</label>
+              <select id="transportMode" class="royal-input">
+                <option value="train">Indian Railways (Train)</option>
+                <option value="bus">State / AC Volvo Bus</option>
+                <option value="car">Self Drive / Cab</option>
+                <option value="flight">Domestic Flight + Cab</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="lblTier">Budget Category</label>
+              <div class="tier-selector">
+                <label class="tier-option">
+                  <input type="radio" name="budgetTier" value="budget" />
+                  <span class="tier-card">
+                    <strong data-i18n="tierBudget">Budget</strong>
+                    <small>Hostels &amp; Local</small>
+                  </span>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="budgetTier" value="standard" checked />
+                  <span class="tier-card">
+                    <strong data-i18n="tierStandard">Standard</strong>
+                    <small>3★ Hotels &amp; Guide</small>
+                  </span>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="budgetTier" value="luxury" />
+                  <span class="tier-card">
+                    <strong data-i18n="tierLuxury">Royal Luxury</strong>
+                    <small>Heritage Palaces</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <div id="plannerOutput" class="royal-panel planner-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AI Itihas Mitra -->
+    <section id="itihas-mitra" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="tagMitra">Module 04 • AI Historian &amp; Grounded Q&amp;A</span>
+          <h2 class="section-title" data-i18n="mitraTitle">AI Itihas Mitra (Your AI Historian)</h2>
+          <p class="section-subtitle" data-i18n="mitraSub">
+            Ask about fort mysteries, ancient engineering marvels, forgotten legends, or the latest ASI archaeological discoveries.
+          </p>
+        </div>
+
+        <div class="royal-panel chat-shell">
+          <div class="chat-quick-prompts" id="chatQuickPrompts"></div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-input-bar">
+            <input
+              type="text"
+              id="chatInput"
+              class="royal-input"
+              placeholder="Ask AI Itihas Mitra (e.g., Mystery of Kailasa Temple Ellora)..."
+              data-i18n-placeholder="chatPlaceholder"
+              required
+            />
+            <button type="submit" id="chatSendBtn" class="btn btn-gold" data-i18n="chatSend">Ask Historian</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerQuote">"History is not the past; it is the compass of our cultural soul."</p>
+      <small>Bharat Kaal-Chakra • Pure HTML, CSS &amp; Vanilla JS • Supports All 22 Scheduled Indian Languages + English</small>
+    </div>
+  </footer>
+
+  <!-- Gemini API Key Setup Modal -->
+  <div id="apiModal" class="modal-overlay" hidden>
+    <div class="modal-card royal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Live Google Search Grounding Setup</h3>
+        <button type="button" id="closeModalBtn" class="btn-icon" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Without an API key, this app automatically runs on <strong>Free Live Wikipedia Search + Curated Official ASI Data</strong>.<br /><br />
+        To unlock <strong>Real-Time Google Search Grounding</strong> via Gemini AI (live ticket prices, today's cultural festivals &amp; latest ASI discoveries), paste your free Google Gemini API key below:
+      </p>
+      <div class="form-group">
+        <label for="geminiKeyInput">Gemini API Key (Optional)</label>
+        <input type="password" id="geminiKeyInput" class="royal-input" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+      <div id="apiModalMsg" class="modal-msg"></div>
+      <div class="modal-actions">
+        <button type="button" id="saveApiKeyBtn" class="btn btn-gold">Activate Live Grounding</button>
+        <button type="button" id="clearApiKeyBtn" class="btn btn-outline">Use Free Wiki Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="app.js"
+    onerror="document.getElementById('jsMissingBanner').hidden = false;"
+  ></script>
+</body>
+</html>
